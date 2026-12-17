@@ -47,9 +47,9 @@ print(ids[0])
 print(documents[0])
 print(metadatas[0])
 
-client = chromadb.Client()
-collection = client.create_collection("notes")
-collection.add(
+client = chromadb.PersistentClient(path="brain_db")
+collection = client.get_or_create_collection("notes")
+collection.upsert(
     ids = ids,
     documents = documents,
     metadatas = metadatas
